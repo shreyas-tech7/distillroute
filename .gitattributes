@@ -2,3 +2,5 @@
 *.png binary
 *.jpg binary
 *.ico binary
+# Vendored data is pinned by SHA-256. Keep its bytes exactly as committed.
+data/** -text
