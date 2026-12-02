@@ -185,6 +185,31 @@ cd distillroute
 
 To record real teacher labels, put a key in the environment and run `distillroute record --provider groq` (or `openrouter` or `gemini`). `record` labels the same training and dev samples that `run` uses for the same `--seed`, `--budget` and `--dev-budget`. The answers land in `fixtures/teacher/<dataset>/<model>/` under their request hash, with a `model.txt`. The next `run` with the same settings finds the model folder and replays the answers byte for byte. A recording that covers only part of a sample stops the run with an error, so it never quietly trains on gold. A terminal transcript is in [docs/DEMO.md](docs/DEMO.md).
 
+### Environment variables
+
+Names only. Copy `.env.example` to `.env`. The offline benchmark needs none of them.
+
+- `GROQ_API_KEY`: record mode with `--provider groq`.
+- `OPENROUTER_API_KEY`: record mode with `--provider openrouter`.
+- `GEMINI_API_KEY`: record mode with `--provider gemini`.
+- `DISTILLROUTE_FASTEMBED`: set it to `1` to use FastEmbed instead of the hash embedder.
+
+Record mode stops before any request if the key is not set.
+
+### Deploy
+
+There is nothing to deploy. distillroute is a command line tool and a set of results. GitHub Actions runs CI on every push and pull request. The Benchmark workflow runs only by hand. See [RUNBOOK.md](RUNBOOK.md) and [SCOPE.md](SCOPE.md).
+
+### Folder map
+
+- `src/distillroute/`: the package. `cli.py` is the entry point.
+- `tests/`: the offline test suite.
+- `data/`: BANKING77, the synthetic tickets, sources and prices.
+- `fixtures/teacher/`: recorded teacher answers by request hash.
+- `results/`: result files behind the tables above.
+- `docs/`: generated page, guides and build notes.
+- `evals/cases.jsonl`: expected behaviour cases for the teacher and the router.
+
 ## Limits
 
 - The teacher did not run. <!-- gen:record -->

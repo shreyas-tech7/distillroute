@@ -2,6 +2,20 @@
 
 One line per choice: the options weighed and the reason.
 
+Newest numbered entry on top, right after the --- line. Older one-line notes follow the entries.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR.
+- Why: Every project gets the same agent rules, runbook, scope, env names and safety checks, so any agent can pick it up.
+- Options we skipped: Dropping non-text teacher answers from the cache. They stay cached so replay sees what the teacher said, and they count as unparsed.
+- Undo cost: low. Revert the merge commit.
+
+## Older one-line notes
+
 - 2026-11-21 Name: `distillroute`. PyPI and npm both answered 404 for `distillroute` (and for `labelcheap`) on 2026-11-21. It matches the repo name, so no rename step.
 - 2026-11-21 Branch: push to `claude/project-thread-we8eq4`, not `claude/build-distillroute`. This session's git rules allow only that branch (brief rule 11).
 - 2026-11-21 Working copy: the clone this session already had on the allowed branch, instead of a fresh clone. Same remote, less setup.
