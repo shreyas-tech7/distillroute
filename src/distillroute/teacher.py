@@ -61,6 +61,8 @@ def parse_label(raw: bytes, labels: list[str]) -> str | None:
         content = json.loads(raw)["choices"][0]["message"]["content"]
     except (ValueError, KeyError, IndexError, TypeError):
         return None
+    if not isinstance(content, str):  # null content: a refusal or a tool call, not a label
+        return None
     answer = content.strip().strip("`\"'.").strip().lower()
     by_lower = {c.lower(): c for c in labels}
     if answer in by_lower:
