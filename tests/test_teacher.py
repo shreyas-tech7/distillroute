@@ -201,3 +201,12 @@ def test_redirects_are_refused():
     h = teacher._NoRedirect()
     req = urllib.request.Request("https://api.groq.com/x", headers={"Authorization": "Bearer k"})
     assert h.redirect_request(req, None, 302, "Found", {}, "https://evil.invalid/") is None
+
+
+@pytest.mark.parametrize("content", [None, 5, ["card_arrival"], {"text": "card_arrival"}])
+def test_parse_label_non_text_content_is_unparsed(content):
+    """Broken case: a provider answers with null content (a refusal or a tool call) and replay crashes."""
+    import json
+
+    raw = json.dumps({"choices": [{"message": {"content": content}}]}).encode()
+    assert teacher.parse_label(raw, ["card_arrival", "card_linking"]) is None

@@ -6,7 +6,7 @@ distillroute trains a small numpy classifier on LLM labels to route support tick
 
 ## Status
 
-Release candidate v0.1.0-rc1. Record mode is blocked on the build machine (no key, provider hosts refused), so the students train on gold labels. FastEmbed could not download, so the embedding student uses a hash embedder.
+Release candidate v0.1.0-rc1, merged to `main`. Maintain: finished portfolio piece, CI green. Record mode is blocked on the build machine (no key, provider hosts refused), so the students train on gold labels. FastEmbed could not download, so the embedding student uses a hash embedder.
 
 ## Stack
 
@@ -48,3 +48,7 @@ superpowers test-driven-development, systematic-debugging, verification-before-c
 ## Do not read
 
 `.venv/`, `logs/`, `data/banking77/*.csv` (large), `docs/build/BUILD_PROMPT.md` unless you need the brief.
+
+## Next work
+
+Record teacher labels when a free key exists, then run `distillroute readme`. RUNBOOK.md covers operations. SCOPE.md covers what record mode may send.
